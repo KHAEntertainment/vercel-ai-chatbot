@@ -1,4 +1,4 @@
-import { gateway } from "@ai-sdk/gateway";
+import { createOpenAI } from "@ai-sdk/openai";
 import {
   customProvider,
   extractReasoningMiddleware,
@@ -6,11 +6,9 @@ import {
 } from "ai";
 import { isTestEnvironment } from "../constants";
 
-const openrouter = gateway({
+const openrouter = createOpenAI({
   baseURL: "https://openrouter.ai/api/v1",
-  headers: {
-    Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
-  },
+  apiKey: process.env.OPENROUTER_API_KEY ?? "",
 });
 
 export const myProvider = isTestEnvironment
