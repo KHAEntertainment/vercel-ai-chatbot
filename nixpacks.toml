@@ -1,0 +1,34 @@
+# Nixpacks configuration for Dokploy deployment
+# This configures the build and deployment process for the AI Chatbot
+
+[phases.setup]
+nixPkgs = ["nodejs_20", "pnpm-9_x"]
+
+[phases.install]
+cmds = [
+    "pnpm install --frozen-lockfile"
+]
+
+[phases.build]
+cmds = [
+    # Run database migrations before building
+    "pnpm db:migrate",
+    # Build the Next.js application
+    "pnpm build"
+]
+
+[start]
+cmd = "pnpm start"
+
+[variables]
+# Node.js environment
+NODE_ENV = "production"
+
+# Next.js configuration
+NEXT_TELEMETRY_DISABLED = "1"
+
+# Port configuration (Dokploy will inject the PORT variable)
+PORT = "3000"
+
+# Package manager
+NIXPACKS_PNPM_VERSION = "9.12.3"
