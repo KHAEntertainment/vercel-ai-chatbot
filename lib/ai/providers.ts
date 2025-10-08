@@ -1,4 +1,4 @@
-import { createOpenRouter } from "@openrouter/ai-sdk-provider";
+import { createOpenRouter } from "@ai-sdk/openrouter";
 import {
   customProvider,
   extractReasoningMiddleware,
