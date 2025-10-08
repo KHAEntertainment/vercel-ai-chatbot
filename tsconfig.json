@@ -18,6 +18,7 @@
         "name": "next"
       }
     ],
+    "tsBuildInfoFile": ".next/cache/tsconfig.tsbuildinfo",
     "paths": {
       "@/*": ["./*"]
     },
