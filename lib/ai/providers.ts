@@ -1,6 +1,16 @@
-import { customProvider, gateway } from "ai";
+import { createOpenAI } from "@ai-sdk/openai";
+import {
+  customProvider,
+  extractReasoningMiddleware,
+  wrapLanguageModel,
+} from "ai";
 import { isTestEnvironment } from "../constants";
 import { titleModel } from "./models";
+
+const openrouter = createOpenAI({
+  baseURL: "https://openrouter.ai/api/v1",
+  apiKey: process.env.OPENROUTER_API_KEY ?? "",
+});
 
 export const myProvider = isTestEnvironment
   ? (() => {
@@ -12,19 +22,14 @@ export const myProvider = isTestEnvironment
         },
       });
     })()
-  : null;
-
-export function getLanguageModel(modelId: string) {
-  if (isTestEnvironment && myProvider) {
-    return myProvider.languageModel(modelId);
-  }
-
-  return gateway.languageModel(modelId);
-}
-
-export function getTitleModel() {
-  if (isTestEnvironment && myProvider) {
-    return myProvider.languageModel("title-model");
-  }
-  return gateway.languageModel(titleModel.id);
-}
+  : customProvider({
+      languageModels: {
+        "chat-model": openrouter.languageModel("z-ai/glm-4.6"),
+        "chat-model-reasoning": wrapLanguageModel({
+          model: openrouter.languageModel("deepseek/deepseek-v3.2-exp"),
+          middleware: extractReasoningMiddleware({ tagName: "think" }),
+        }),
+        "title-model": openrouter.languageModel("nvidia/nemotron-nano-9b-v2"),
+        "artifact-model": openrouter.languageModel("qwen/qwen3-coder-flash"),
+      },
+    });

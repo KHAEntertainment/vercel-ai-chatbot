@@ -24,4 +24,7 @@ yarn-error.log*
 /blob-report/
 /playwright/*
 next-env.d.ts
+
+# TypeScript incremental build info
 tsconfig.tsbuildinfo
+*.tsbuildinfo
